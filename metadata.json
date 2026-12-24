@@ -1,0 +1,6 @@
+{
+  "name": "MasaÜstü",
+  "description": "Gildən əl ilə hazırlanmış, üzərinə istənilən rəsm çəkilə bilən bədii stolüstü lampalar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

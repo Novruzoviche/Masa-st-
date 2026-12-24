@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #17110D;
+  --color-canvas-deep: #0B0705;
+  --color-surface: #211812;
+  --color-surface-elevated: #2A1F17;
+  --color-clay: #C4663A;
+  --color-clay-hover: #D47548;
+  --color-glow: #FFC46B;
+  --color-cream: #F3E9DC;
+  --color-muted: #B9A896;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-page: #17110D;
+  --bg-header: rgba(23, 17, 13, 0.86);
+  --ambient-dim: 1;
+  --lamp-bloom-boost: 1;
+  --lamp-brightness: 1;
+  --room-shadow-opacity: 0;
+}
+
+html[data-lights="off"] {
+  --bg-page: #070403;
+  --bg-header: rgba(7, 4, 3, 0.92);
+  --ambient-dim: 0.42;
+  --lamp-bloom-boost: 1.75;
+  --lamp-brightness: 1.24;
+  --room-shadow-opacity: 0.72;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: #F3E9DC;
+  font-family: var(--font-sans);
+  transition: background-color 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--bg-page);
+  color: #F3E9DC;
+  overflow-x: hidden;
+  transition: background-color 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Soft evening room vignette that deepens when lights are turned off */
+.room-darkness-veil {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: radial-gradient(
+    ellipse 75% 70% at 50% 42%,
+    transparent 20%,
+    rgba(3, 2, 1, 0.82) 100%
+  );
+  opacity: var(--room-shadow-opacity);
+  transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Elements that stay clearly luminous when lights are switched off */
+.lamp-luminous {
+  position: relative;
+  z-index: 35;
+}
+
+.ambient-fade {
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-lights="off"] .ambient-fade {
+  opacity: 0.48;
+}
+
+html[data-lights="off"] .ambient-fade:hover,
+html[data-lights="off"] .ambient-fade:focus-within {
+  opacity: 0.94;
+}
+
+/* Subtle paper/clay film grain */
+.clay-grain {
+  background-image: radial-gradient(rgba(255, 196, 107, 0.04) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Sequential reveal animations for hero slide transitions */
+@keyframes heroTextIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroLampIn {
+  0% {
+    opacity: 0;
+    transform: translateX(30px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes heroLampInPrev {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes haloBreath {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-text {
+  opacity: 0;
+  animation: heroTextIn 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero-lamp-next {
+  animation: heroLampIn 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero-lamp-prev {
+  animation: heroLampInPrev 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-halo-breath {
+  animation: haloBreath 7s ease-in-out infinite;
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: progressFill 6000ms linear forwards;
+}
+
+/* Product card 3D stage */
+.lamp-card-perspective {
+  perspective: 950px;
+}
+
+.lamp-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 300ms ease,
+              box-shadow 360ms ease,
+              filter 360ms ease;
+}
+
+.lamp-card-photo {
+  transition: filter 420ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom range slider for custom lamp studio */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: rgba(243, 233, 220, 0.18);
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #FFC46B;
+  border: 2px solid #17110D;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 196, 107, 0.5);
+  transition: transform 160ms ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #FFC46B;
+  border: 2px solid #17110D;
+  cursor: pointer;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #120D09;
+}
+::-webkit-scrollbar-thumb {
+  background: #3A2B21;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C4663A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-text,
+  .animate-hero-lamp-next,
+  .animate-hero-lamp-prev,
+  .animate-halo-breath,
+  .animate-slide-progress {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .lamp-card-inner,
+  .lamp-card-photo,
+  .room-darkness-veil,
+  .ambient-fade,
+  html,
+  body {
+    transition: none !important;
+  }
+}
